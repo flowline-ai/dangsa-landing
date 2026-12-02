@@ -13,12 +13,12 @@
     },
     {
       "source": "/sprint",
-      "destination": "/sprint/finance/",
+      "destination": "/sprint/design/",
       "permanent": false
     },
     {
       "source": "/sprint/",
-      "destination": "/sprint/finance/",
+      "destination": "/sprint/design/",
       "permanent": false
     },
     {
