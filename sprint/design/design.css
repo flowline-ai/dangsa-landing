@@ -466,3 +466,8 @@ main .btn svg { width: 18px; height: 18px; }
   .folio-illust { align-self: end; margin-bottom: -7.2%; } /* 그림 아래 여백만큼 내려 상자 끝선을 신청 버튼 아래선에 맞춤 */
   .folio-illust img { margin: 0 0 0 auto; transform: translateX(18%); } /* 그림 오른쪽 여백만큼 밀어 SEAT 칸 위로 */
 }
+/* 모바일: 히어로 상단 문구를 한 줄로 */
+@media (max-width: 480px) {
+  .hero .eyebrow { font-size: clamp(11px, 3.6vw, 14px); letter-spacing: .02em; white-space: nowrap; gap: 6px; }
+  .hero .eyebrow::before { width: 16px; }
+}
