@@ -459,5 +459,10 @@ main .btn svg { width: 18px; height: 18px; }
 .price-main .val .orig { font-size: .42em; font-weight: 700; color: rgba(255,255,255,.5); text-decoration-thickness: 2px; }
 
 /* 히어로 우측 일러스트 */
-.hero-illust img { width: 100%; max-width: 520px; height: auto; margin: 0 auto; mix-blend-mode: multiply; }
-@media (max-width: 900px) { .hero-illust img { max-width: 360px; } }
+.folio-illust img { width: 100%; max-width: 520px; height: auto; margin: 0 auto; mix-blend-mode: multiply; }
+@media (max-width: 900px) { .folio-illust img { max-width: 360px; } }
+/* 햄스터를 하단 정보 박스(SEAT) 바로 위에 앉힘 */
+@media (min-width: 901px) {
+  .folio-illust { align-self: end; margin-bottom: calc(-1 * clamp(48px, 6vw, 72px)); }
+  .folio-illust img { margin: 0 0 0 auto; transform: translateX(18%); } /* 그림 오른쪽 여백만큼 밀어 SEAT 칸 위로 */
+}
