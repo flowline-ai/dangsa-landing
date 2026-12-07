@@ -457,3 +457,7 @@ main .btn svg { width: 18px; height: 18px; }
 }
 .price-main .val { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
 .price-main .val .orig { font-size: .42em; font-weight: 700; color: rgba(255,255,255,.5); text-decoration-thickness: 2px; }
+
+/* 히어로 우측 일러스트 */
+.hero-illust img { width: 100%; max-width: 520px; height: auto; margin: 0 auto; mix-blend-mode: multiply; }
+@media (max-width: 900px) { .hero-illust img { max-width: 360px; } }
