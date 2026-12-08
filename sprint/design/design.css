@@ -471,3 +471,6 @@ main .btn svg { width: 18px; height: 18px; }
   .hero .eyebrow { font-size: clamp(11px, 3.6vw, 14px); letter-spacing: .02em; white-space: nowrap; gap: 6px; }
   .hero .eyebrow::before { width: 16px; }
 }
+/* 커리큘럼: 말하기 세션·실전면접 강조 */
+.program .lead strong { color: var(--ink); font-weight: 800; background: linear-gradient(transparent 60%, var(--orange-soft) 0); }
+.program .session .mode { background: var(--orange); }
