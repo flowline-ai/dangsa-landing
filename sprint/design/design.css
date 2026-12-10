@@ -70,6 +70,7 @@ main .btn svg { width: 18px; height: 18px; }
 
 .header { font-family: var(--font-sans); }
 .fab-kakao { transition: transform .2s ease, box-shadow .2s ease, bottom .25s ease; }
+body.mobile-cta-on .fab-kakao { bottom: 108px; }
 @media (max-width: 760px) {
   body.mobile-cta-on .fab-kakao { bottom: calc(92px + env(safe-area-inset-bottom)); }
 }
@@ -474,3 +475,30 @@ main .btn svg { width: 18px; height: 18px; }
 /* 커리큘럼: 말하기 세션·실전면접 강조 */
 .program .lead strong { color: var(--ink); font-weight: 800; background: linear-gradient(transparent 60%, var(--orange-soft) 0); }
 .program .session .mode { background: var(--orange); }
+
+/* v14: 레오 멘토 이직 성과 강조 */
+.mentor .sub-list strong { color: var(--ink); font-weight: 800; background: linear-gradient(transparent 60%, var(--orange-soft) 0); }
+
+/* v16: 하단 플로팅 가격·신청 바 (모바일·데스크톱 공통, PC는 가격만 크게) */
+.float-cta { display: block; }
+.float-cta .fc-inner { display: flex; align-items: center; gap: 12px; }
+.float-cta .fc-price { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; row-gap: 0; min-width: 0; flex: 1 1 auto; color: var(--ink); text-decoration: none; line-height: 1.25; }
+.float-cta .fc-price del { font-size: 13px; color: var(--ink-2); opacity: .7; }
+.float-cta .fc-eb { font-size: 11px; font-weight: 800; color: var(--orange); background: var(--orange-soft); border-radius: 999px; padding: 2px 8px; letter-spacing: .02em; }
+.float-cta .fc-price strong { flex-basis: 100%; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.float-cta .btn { width: auto; flex: 0 0 auto; height: 52px; padding: 0 22px; }
+@media (min-width: 761px) {
+  .float-cta {
+    left: 50%; right: auto; bottom: 24px; width: auto; max-width: calc(100% - 200px);
+    padding: 10px 10px 10px 28px; border: 1.5px solid var(--ink); border-radius: 999px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.12);
+    transform: translate(-50%, 140%); opacity: 0; transition: transform .25s ease, opacity .25s ease;
+  }
+  .float-cta.show { transform: translate(-50%, 0); opacity: 1; }
+  .float-cta .fc-inner { gap: 28px; }
+  .float-cta .fc-price { flex-wrap: nowrap; column-gap: 10px; white-space: nowrap; }
+  .float-cta .fc-eb { order: -1; font-size: 12px; padding: 4px 10px; }
+  .float-cta .fc-price del { font-size: 15px; }
+  .float-cta .fc-price strong { flex-basis: auto; font-size: 26px; }
+  .float-cta .btn { height: 52px; padding: 0 28px; }
+}
