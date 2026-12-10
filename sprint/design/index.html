@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/sprint/design/design.css?v=18" />
+  <link rel="stylesheet" href="/sprint/design/design.css?v=19" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-N9JL32SRHV"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -132,7 +132,10 @@
         <h2 class="h2 reveal">2주 <em>커리큘럼</em></h2>
         <div class="program-intro reveal">
           <div class="program-video">
-            <iframe src="https://www.youtube-nocookie.com/embed/YMLMjuFp4G4?rel=0" title="이직특공대 1기 멘토링 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <button type="button" class="video-thumb" data-video-id="YMLMjuFp4G4" aria-label="이직특공대 1기 멘토링 영상 재생">
+              <img src="https://i.ytimg.com/vi/YMLMjuFp4G4/hqdefault.jpg" alt="이직특공대 1기 멘토링 영상 썸네일" loading="lazy" />
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
           </div>
           <div class="program-copy">
             <p class="lead program-overview">총 4회 · 2주 · 회당 2시간<br />온라인 라이브 3회 + 오프라인 1회(예정)</p>
@@ -497,6 +500,20 @@
         acquisition_code: typeof window.getAcquisitionCode === 'function' ? window.getAcquisitionCode() : 'direct'
       });
     });
+
+    // 커리큘럼 멘토링 영상: 썸네일 클릭 시 유튜브 로드
+    (function () {
+      var btn = document.querySelector('.program-video .video-thumb');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube.com/embed/' + btn.getAttribute('data-video-id') + '?autoplay=1&rel=0';
+        f.title = '이직특공대 1기 멘토링 영상';
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        btn.replaceWith(f);
+      });
+    })();
 
     // 후기 영상 슬라이드: 클릭 시에만 유튜브 로드, 넘기면 재생 중인 영상은 썸네일로 되돌림
     (function () {
