@@ -502,3 +502,15 @@ body.mobile-cta-on .fab-kakao { bottom: 108px; }
   .float-cta .fc-price strong { flex-basis: auto; font-size: 26px; }
   .float-cta .btn { height: 52px; padding: 0 28px; }
 }
+
+/* v17: 커리큘럼 소개 왼쪽 멘토링 영상 */
+.program .program-intro { display: flex; align-items: center; gap: 28px; margin-top: 24px; }
+.program .program-video { flex: 0 0 min(420px, 45%); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--ink); background: #000; }
+.program .program-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.program .program-intro .lead { margin-top: 0; }
+@media (max-width: 760px) {
+  .program .program-intro { flex-direction: column; align-items: stretch; gap: 16px; }
+  .program .program-video { flex-basis: auto; width: 100%; }
+}
+.program .program-copy .lead + .lead { margin-top: 1.4em; }
+.program .program-overview { color: var(--ink); font-weight: 700; }
